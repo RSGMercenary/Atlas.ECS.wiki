@@ -1,2 +1,2 @@
 Entities  
-  [Entities]
+  [AtlasEntity](Entities)
