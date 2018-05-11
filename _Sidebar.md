@@ -1,8 +1,8 @@
 ## Entities
-* [AtlasEntity](AtlasEntity)
+* [[AtlasEntity]]
 ## Systems
 * [AtlasSystem](AtlasSystem)
 * [AtlasFamilySystem\<T\>](AtlasFamilySystem)
 ## Families
-* [AtlasFamily<T>](Families)
+* [AtlasFamily\<T\>](AtlasFamily)
 * [AtlasFamilyMember](Families)
