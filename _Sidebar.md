@@ -5,7 +5,7 @@
 * [[AtlasEngine]]
 ## Systems
 * [[AtlasSystem]]
-* [[AtlasFamilySystem\<T\>]]
+* [AtlasFamilySystem\<T\>](AtlasFamilySystem)
 ## Families
 * [[AtlasFamily\<T\>]]
 * [[AtlasFamilyMember]]
