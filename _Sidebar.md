@@ -1,5 +1,8 @@
 ## Entities
 * [[AtlasEntity]]
+## Components
+* [[AtlasComponent]]
+* [[AtlasEngine]]
 ## Systems
 * [[AtlasSystem]]
 * [[AtlasFamilySystem\<T\>]]
