@@ -1,7 +1,7 @@
-### Entities  
-  [AtlasEntity](Entities)
-### Systems  
-  [AtlasSystem](Systems)
+## Entities
+* [AtlasEntity](Entities)
+## Systems
+* [AtlasSystem](Systems)
 ### Families
-  [AtlasFamily](Families)
-  [AtlasFamilyMember](Families)
+* [AtlasFamily](Families)
+* [AtlasFamilyMember](Families)
