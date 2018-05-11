@@ -7,5 +7,5 @@
 * [[AtlasSystem]]
 * [AtlasFamilySystem\<T\>](AtlasFamilySystem)
 ## Families
-* [[AtlasFamily\<T\>]]
+* [AtlasFamily\<T\>](AtlasFamily)
 * [[AtlasFamilyMember]]
