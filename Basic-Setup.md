@@ -19,6 +19,12 @@ Atlas lets you alter the scenegraph however you'd like to fit your game's specif
 
 ## Managing Components
 Any entity included in the scenegraph is effectively being managed by the engine. Any changes to components are observed and handled by the engine. Once a component is add or removed from an entity, the engine will iterate over its families to see if that entity's status with a family has changed, and then add or remove the entity accordingly.
+```
+var root = new AtlasEntity(true);
+var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
+var entity = root.AddChild("EntityName");
+entity.AddComponent<IExampleComponent>(new ExampleComponent());
+```
 
 ## Update Loop
 Testing the system update loop of your game is simple. An `Updater` instance is responsible for providing the `IEngine` with accurate elapsed time. The `IEngine` then handles fixed-time and variable-time update loops and iterates over systems accordingly.
