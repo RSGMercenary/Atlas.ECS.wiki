@@ -6,6 +6,7 @@
 ## Components
 * [[AtlasComponent]]
 * [[AtlasEngine]]
+* [[SystemManager]]
 ## Systems
 * [[AtlasSystem]]
 * [AtlasFamilySystem\<T\>](AtlasFamilySystem)
