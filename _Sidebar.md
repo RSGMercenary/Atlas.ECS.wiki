@@ -1,3 +1,6 @@
+##Atlas
+* [[What is Atlas?]]
+* [[Basic Setup]]
 ## Entities
 * [[AtlasEntity]]
 ## Components
