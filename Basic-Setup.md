@@ -1,4 +1,4 @@
-## The Basics
+## Basic Setup
 Setting up Atlas can essentially be done in 2 lines.
 ```
 var root = new AtlasEntity(true);
@@ -8,7 +8,19 @@ var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
 * The second line adds an `IEngine` component to the root `IEntity`. This essentially 'links' the `IEngine` to the scenegraph. Any changes to the scenegraph will now be managed by the `IEngine`.
 * The `AtlasEngine` class provides very basic `IFamily`/`ISystem` instantiation. It's recommended that `AtlasEngine` be subclassed to have those instantiation methods overridden to provide more robust support.
 
-## The Update Loop
+## The Scenegraph
+Once the root is setup, you can start adding other entities to your scenegraph.
+```
+var parent = root.AddChild(new AtlasEntity());
+parent.AddChild(new AtlasEntity("Child1"));
+parent.AddChild(new AtlasEntity("Child2"));
+```
+Atlas lets you alter the scenegraph however you'd like to fit your game's specific needs.
+
+## Managing Components
+Any entity included in the scenegraph is effectively being managed by the engine. Any changes to components are observed and handled by the engine. Once a component is add or removed from an entity, the engine will iterate over its families to see if that entity's status with a family has changed, and then add or remove the entity accordingly.
+
+## Update Loop
 Testing the system update loop of your game is simple. An `Updater` instance is responsible for providing the `IEngine` with accurate elapsed time. The `IEngine` then handles fixed-time and variable-time update loops and iterates over systems accordingly.
 ```
 var root = new AtlasEntity(true);
