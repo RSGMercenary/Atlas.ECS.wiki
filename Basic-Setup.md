@@ -1,0 +1,37 @@
+## The Basics
+Setting up Atlas can essentially be done in 2 lines.
+```
+var root = new AtlasEntity(true);
+var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
+```
+* The first line creates an `IEntity` that will be the root of the scenegraph. A constructor value of 'true' denotes the root.
+* The second line adds an `IEngine` component to the root `IEntity`. This essentially 'links' the `IEngine` to the scenegraph. Any changes to the scenegraph will now be managed by the `IEngine`.
+* The `AtlasEngine` class provides very basic `IFamily`/`ISystem` instantiation. It's recommended that `AtlasEngine` be subclassed to have those instantiation methods overridden to provide more robust support.
+
+## The Update Loop
+Testing the system update loop of your game is simple. An `Updater` instance is responsible for providing the `IEngine` with accurate elapsed time. The `IEngine` then handles fixed-time and variable-time update loops and iterates over systems accordingly.
+```
+var root = new AtlasEntity(true);
+var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
+Updater updater = new Updater(engine.Update);
+updater.IsRunning = true;
+```
+Once you start working with a framework that provides an update loop for you (i.e. MonoGame), simply add the update call to whatever update method your framework provides. 
+```
+protected override void Update(GameTime gameTime)
+{
+    engine.Update(gameTime.ElapsedGameTime.TotalSeconds);
+    base.Update(gameTime);
+}
+```
+## Managing Systems
+Much like components in an entity, systems may need to be added or removed from your engine during the lifecycle of your game. Levels, HUDs, and characters may require special systems to function. But once they're no longer around, their systems should be removed as well. The `ISystemManager` component provides a way to dynamically add and remove systems from your game as needed.
+```
+var entity = new AtlasEntity();
+var manager = entity.AddComponent<ISystemManager>(new SystemManager());
+manager.AddSystem<ExampleSystem>();
+```
+This adds an `ISystemManager` component to an `IEntity` that informs the `IEngine` it should instantiate an `ExampleSystem`. That system will be added to the `IEngine`, request families (entities that fit a component group) from the engine, and be included in the update loop to process those entities.
+* Add it to the root `IEntity` to provide permanent systems (i.e. rendering, animation, I/O) to the game throughout its entire runtime.
+* Add it to a level `IEntity` to provide common systems to entities further down in the level's scenegraph. When the level is removed, so are the systems it depended on.
+* Add it to a HUD `IEntity` to provide custom systems that only that HUD needs while it's on-screen.
