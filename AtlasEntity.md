@@ -4,6 +4,7 @@ Entities in Atlas are `AtlasEntities` that implement the `IEntity` interface.
 ## Scenegraph
 Once the root is setup, you can start adding other entities to your scenegraph.
 ```
+var root = new AtlasEntity(true);
 var parent = root.AddChild(new AtlasEntity());
 parent.AddChild(new AtlasEntity("Child1"));
 parent.AddChild(new AtlasEntity("Child2"));
