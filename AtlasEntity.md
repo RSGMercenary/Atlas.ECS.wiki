@@ -1,7 +1,7 @@
 ## What are Entities?
 Entities in Atlas are `AtlasEntities` that implement the `IEntity` interface.
 
-## The Scenegraph
+## Scenegraph
 Once the root is setup, you can start adding other entities to your scenegraph.
 ```
 var parent = root.AddChild(new AtlasEntity());
@@ -31,7 +31,7 @@ Root
       Wheel1
       Wheel2
 ```
-## Managing Components
+## Components
 Any entity included in the scenegraph is effectively being managed by the engine. Any changes to components are observed and handled by the engine. Once a component is add or removed from an entity, the engine will iterate over its families to see if that entity's status with a family has changed, and then add or remove the entity accordingly.
 ```
 var root = new AtlasEntity(true);
