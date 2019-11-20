@@ -10,11 +10,11 @@ var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
 
 The `AtlasEngine` class provides very basic `ISystem`/`IFamily` instantiation.
 * Systems
- * `protected virtual ISystem CreateSystem(Type type)`
- * Instantiates an `ISystem` from the given `Type`.
+  * `protected virtual ISystem CreateSystem(Type type)`
+  * Instantiates an `ISystem` from the given `Type`.
 * Families
- * `protected virtual IFamily<TFamilyMember> CreateFamily<TFamilyMember>()`
- * Instantiates an `IFamily<TFamilyMember>` from the given `TFamilyMember` `Type`.
+  * `protected virtual IFamily<TFamilyMember> CreateFamily<TFamilyMember>()`
+  * Instantiates an `IFamily<TFamilyMember>` from the given `TFamilyMember` `Type`.
 
 ## Advanced Setup
 It is highly recommended that `AtlasEngine` be sub-classed to have `protected virtual ISystem CreateSystem(Type type)` overridden to provide more robust support for `ISystem` key/value pairing. This will allow your game to - for example - request an `IRenderSystem` which your sub-classed `IEngine` can then provide a custom implementation, depending on a configuration file that maps interfaces to classes.
