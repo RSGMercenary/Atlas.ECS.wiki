@@ -4,7 +4,7 @@ Setting up Atlas can essentially be done in 2 lines.
 var root = new AtlasEntity(true);
 var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
 ```
-* The first line creates an `IEntity` that will be the root of the scenegraph. A constructor value of 'true' denotes the root.
+* `var root = new AtlasEntity(true);` creates an `IEntity` that will be the root of the scenegraph. A constructor value of 'true' denotes the root.
 * The second line adds an `IEngine` component to the root `IEntity`. This essentially 'links' the `IEngine` to the scenegraph. Any changes to the scenegraph will now be managed by the `IEngine`.
 * The `AtlasEngine` class provides very basic `IFamily`/`ISystem` instantiation. It's recommended that `AtlasEngine` be subclassed to have those instantiation methods overridden to provide more robust support.
 
