@@ -19,14 +19,6 @@ The `AtlasEngine` class provides very basic `ISystem`/`IFamily` instantiation.
 ## Advanced Setup
 It is highly recommended that `AtlasEngine` be sub-classed to have `protected virtual ISystem CreateSystem(Type type)` overridden to provide more robust support for `ISystem` key/value pairing. This will allow your game to request an `ISystem`, to which your sub-classed `AtlasEngine` can then provide an interface-to-class mapping and provide a custom implementation.
 
-## Managing Components
-Any entity included in the scenegraph is effectively being managed by the engine. Any changes to components are observed and handled by the engine. Once a component is add or removed from an entity, the engine will iterate over its families to see if that entity's status with a family has changed, and then add or remove the entity accordingly.
-```
-var root = new AtlasEntity(true);
-var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
-var entity = root.AddChild("EntityName");
-entity.AddComponent<IExampleComponent>(new ExampleComponent());
-```
 ## Managing Systems
 Much like components in an entity, systems may need to be added or removed from your engine during the lifecycle of your game. Levels, HUDs, and characters may require special systems to function. But once they're no longer around, their systems should be removed as well. The `ISystemManager` component provides a way to dynamically add and remove systems from your game as needed.
 ```
