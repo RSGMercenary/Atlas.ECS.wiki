@@ -3,7 +3,7 @@ Testing the system update loop of your game is simple. An `Updater` instance is 
 ```
 var root = new AtlasEntity(true);
 var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
-Updater updater = new Updater(engine.Update);
+var updater = new Updater(engine.Update);
 updater.IsRunning = true;
 ```
 Once you start working with a framework that provides an update loop for you (i.e. MonoGame), simply add the update call to whatever update method your framework provides. 
