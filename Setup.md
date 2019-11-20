@@ -17,16 +17,7 @@ The `AtlasEngine` class provides very basic `ISystem`/`IFamily` instantiation.
   * Instantiates an `IFamily<TFamilyMember>` from the given `TFamilyMember` `Type`.
 
 ## Advanced Setup
-It is highly recommended that `AtlasEngine` be sub-classed to have `protected virtual ISystem CreateSystem(Type type)` overridden to provide more robust support for `ISystem` key/value pairing. This will allow your game to - for example - request an `IRenderSystem` which your sub-classed `IEngine` can then provide a custom implementation, depending on a configuration file that maps interfaces to classes.
-
-## The Scenegraph
-Once the root is setup, you can start adding other entities to your scenegraph.
-```
-var parent = root.AddChild(new AtlasEntity());
-parent.AddChild(new AtlasEntity("Child1"));
-parent.AddChild(new AtlasEntity("Child2"));
-```
-Atlas lets you alter the scenegraph however you'd like to fit your game's specific needs.
+It is highly recommended that `AtlasEngine` be sub-classed to have `protected virtual ISystem CreateSystem(Type type)` overridden to provide more robust support for `ISystem` key/value pairing. This will allow your game to request an `ISystem`, to which your sub-classed `AtlasEngine` can then provide an interface-to-class mapping and provide a custom implementation.
 
 ## Managing Components
 Any entity included in the scenegraph is effectively being managed by the engine. Any changes to components are observed and handled by the engine. Once a component is add or removed from an entity, the engine will iterate over its families to see if that entity's status with a family has changed, and then add or remove the entity accordingly.
