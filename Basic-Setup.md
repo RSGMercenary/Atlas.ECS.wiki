@@ -6,7 +6,7 @@ var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
 ```
 * `var root = new AtlasEntity(true);` creates an `IEntity` that will be the root of the scenegraph. A constructor value of `true` creates a root `IEntity`.
 * `var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());` adds an `IEngine` component to the root `IEntity`.
-* Since all `IComponents` are listening for `IEntities` managing them - and `IEngines` are `IComponents` - the `IEngine` automatically adds the root `IEntity` to its managed `IEntities`. The `IEngine` then listens for any scenegraph changes and add/removes `IEntities` automatically.
+* Since all `IComponents` listen for `IEntities` managing them - and `IEngines` are `IComponents` - the `IEngine` automatically adds the root `IEntity` to its managed `IEntities`. The `IEngine` then listens for any scenegraph changes and adds/removes `IEntities` automatically.
 * The `AtlasEngine` class provides very basic `IFamily`/`ISystem` instantiation. It's recommended that `AtlasEngine` be subclassed to have those instantiation methods overridden to provide more robust support.
 
 ## The Scenegraph
