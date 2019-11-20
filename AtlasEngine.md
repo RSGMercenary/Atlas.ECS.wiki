@@ -10,7 +10,7 @@ var updater = new Updater(engine.Update);
 updater.IsRunning = true;
 ```
 #### Mono Game
-Calling `AtlasEngine.Update()` with Mono Game's `Update()` method.
+Calling `AtlasEngine.Update()` with Mono Game's `Game.Update()` method.
 ```
 protected override void Update(GameTime gameTime)
 {
