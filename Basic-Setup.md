@@ -1,5 +1,5 @@
 ## Basic Setup
-Setting up Atlas can be done in 2 simple lines.
+Basic Atlas setup can be done in 2 simple lines.
 ```
 var root = new AtlasEntity(true);
 var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
@@ -7,7 +7,13 @@ var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
 * `var root = new AtlasEntity(true);` creates an `IEntity` that will be the root of the scenegraph. A constructor value of `true` creates a root `IEntity`.
 * `var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());` adds an `IEngine` component to the root `IEntity`.
 * Since all `IComponents` listen for `IEntities` managing them - and `IEngines` are `IComponents` - the `IEngine` automatically adds the root `IEntity` to its managed `IEntities`. The `IEngine` then listens for any scenegraph changes and adds/removes `IEntities` automatically.
-* The `AtlasEngine` class provides very basic `IFamily`/`ISystem` instantiation. It's recommended that `AtlasEngine` be subclassed to have those instantiation methods overridden to provide more robust support.
+
+The `AtlasEngine` class provides very basic `ISystem`/`IFamily` instantiation.
+* Systems: `protected virtual ISystem CreateSystem(Type type)`
+* Families: `protected virtual IFamily<TFamilyMember> CreateFamily<TFamilyMember>()`
+
+## Advanced Setup
+It is highly recommended that `AtlasEngine` be sub-classed to have `protected virtual ISystem CreateSystem(Type type)` overridden to provide more robust support for `ISystem` key/value pairing. This will allow your game to - for example - request an `IRenderSystem` which your sub-classed `IEngine` can then provide a custom implementation, depending on a configuration file that maps interfaces to classes.
 
 ## The Scenegraph
 Once the root is setup, you can start adding other entities to your scenegraph.
