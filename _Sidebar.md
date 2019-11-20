@@ -1,5 +1,5 @@
 ## Atlas
-* [[Home]]
+* [[Atlas]]
 * [[Basic Setup]]
 ## Entities
 * [[AtlasEntity]]
