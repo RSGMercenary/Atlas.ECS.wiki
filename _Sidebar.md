@@ -1,6 +1,6 @@
 ## Atlas
 * [[Home]]
-* [[Basic Setup]]
+* [[Setup]]
 ## Entities
 * [[AtlasEntity]]
 ## Components
