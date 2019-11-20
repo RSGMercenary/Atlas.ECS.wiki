@@ -6,7 +6,8 @@ var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
 var updater = new Updater(engine.Update);
 updater.IsRunning = true;
 ```
-Once you start working with a framework that provides an update loop for you (i.e. MonoGame), simply add the update call to whatever update method your framework provides. 
+Once you start working with a framework that provides an update loop for you, simply add the update call to whatever update method your framework provides.
+#Mono Game
 ```
 protected override void Update(GameTime gameTime)
 {
