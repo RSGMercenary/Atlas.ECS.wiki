@@ -27,23 +27,6 @@ var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
 var entity = root.AddChild("EntityName");
 entity.AddComponent<IExampleComponent>(new ExampleComponent());
 ```
-
-## Update Loop
-Testing the system update loop of your game is simple. An `Updater` instance is responsible for providing the `IEngine` with accurate elapsed time. The `IEngine` then handles fixed-time and variable-time update loops and iterates over systems accordingly.
-```
-var root = new AtlasEntity(true);
-var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
-Updater updater = new Updater(engine.Update);
-updater.IsRunning = true;
-```
-Once you start working with a framework that provides an update loop for you (i.e. MonoGame), simply add the update call to whatever update method your framework provides. 
-```
-protected override void Update(GameTime gameTime)
-{
-    engine.Update(gameTime.ElapsedGameTime.TotalSeconds);
-    base.Update(gameTime);
-}
-```
 ## Managing Systems
 Much like components in an entity, systems may need to be added or removed from your engine during the lifecycle of your game. Levels, HUDs, and characters may require special systems to function. But once they're no longer around, their systems should be removed as well. The `ISystemManager` component provides a way to dynamically add and remove systems from your game as needed.
 ```
