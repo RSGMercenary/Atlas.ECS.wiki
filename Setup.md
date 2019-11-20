@@ -1,5 +1,5 @@
 ## Basic Setup
-Basic Atlas setup can be done in 2 simple lines.
+Basic setup can be done in 2 simple lines.
 ```
 var root = new AtlasEntity(true);
 var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
