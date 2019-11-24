@@ -1,12 +1,20 @@
 ## What are Entities?
-Entities in Atlas are `AtlasEntities` that implement the `IEntity` interface.
+Entities in Atlas are `AtlasEntity` instances that implement the `IEntity` interface. `IEntity` provides properties and methods for:
+* `GlobalName`: Finding an `IEntity` by its global name in its `IEngine`.
+* `LocalName`: Finding an `IEntity` by its local name in its parent `IEntity`.
+* Hierarchies: Adding/removing children, changing parents, and ordering siblings.
+* Components: Adding/removing `IComponents` to change gameplay behavior.
+* Sleeping: Activating/deactivating during gameplay, and whether they're dependent on their parent to sleep.
+* And more!
 
 ## Scenegraph
-Once the root is setup, you can start adding other entities to your scenegraph.
+Scenegraph setup can be done by first creating a root.
 ```
 var root = new AtlasEntity(true);
-var engine = root.AddComponent<IEngine>(new AtlasEngine());
-
+var engine = root.AddComponent<IEngine AtlasEngine>();
+```
+Once the root is setup, you can start adding other entities to your scenegraph.
+```
 var parent = root.AddChild(new AtlasEntity());
 parent.AddChild(new AtlasEntity("Child1"));
 parent.AddChild(new AtlasEntity("Child2"));
