@@ -7,6 +7,7 @@ Systems in Atlas are `AtlasSystem` instances that implement the `ISystem` interf
 
 Most properties can be set within an `AtlasSystem`'s constructor once to initialize the system for the type of updates it will do during its lifecycle in an `IEngine`.
 
+## Setup
 `AtlasSystem` provides `protected` methods for setting up and customizing how a `ISystem` updates its `IFamilies`.
 * AddingEngine(IEngine engine)`: Use the `engine` to call `engine.AddFamily<T>()` and add families for your system to update.
 * RemovingEngine(IEngine engine)`: Use the `engine` to call `engine.RemoveFamily<T>()` and remove families for your system to update.
