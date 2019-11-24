@@ -17,4 +17,5 @@ Most properties can be set within an `AtlasSystem`'s constructor once to initial
   * Used to call `engine.RemoveFamily<T>()` to remove `IFamilies` from the `IEngine`.
   * Perform any additional `IEngine`-dependent cleanup work.
 * `SystemUpdate(float deltaTime)`
-  * The update loop of your system. Update your system's `IFamilies` and perform time-dependent operations.
+  * The update loop for all system.
+  * Update your system's `IFamilies` and perform time-dependent operations.
