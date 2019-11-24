@@ -10,10 +10,10 @@ Most properties can be set within an `AtlasSystem`'s constructor once to initial
 ## Setup
 `AtlasSystem` provides `protected` methods for setting up and customizing how a `ISystem` updates its `IFamilies`.
 * `AddingEngine(IEngine engine)`
-  * Call `engine.AddFamily<T>()` to add `IFamilies` to the `IEngine` and system.
+  * Used to call `engine.AddFamily<T>()` to add `IFamilies` to the `IEngine` and system.
   * Perform any additional `IEngine`-dependent setup work.
 * `RemovingEngine(IEngine engine)`
-  * Call `engine.RemoveFamily<T>()` to remove `IFamilies` from the `IEngine`.
+  * Used to call `engine.RemoveFamily<T>()` to remove `IFamilies` from the `IEngine`.
   * Perform any additional `IEngine`-dependent cleanup work.
 * `SystemUpdate(float deltaTime)`
   * The update loop of your system. Update your system's `IFamilies` and perform time-dependent operations.
