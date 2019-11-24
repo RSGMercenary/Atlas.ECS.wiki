@@ -9,7 +9,7 @@ var engine = root.AddComponent<IEngine, AtlasEngine>(new AtlasEngine());
 * Since all `IComponents` listen for `IEntities` managing them - and `IEngines` are `IComponents` - the `IEngine` automatically adds the root `IEntity` to its managed `IEntities`. The `IEngine` then listens for any scenegraph changes and adds/removes `IEntities` automatically.
 
 ## Advanced Setup
-The `AtlasEngine` class provides very basic `ISystem`/`IFamily` instantiation.
+Out of the box, the `AtlasEngine` class provides very basic `ISystem`/`IFamily` instantiation.
 * Systems
   * `protected virtual ISystem CreateSystem(Type type)`
   * Instantiates an `ISystem` from the given `Type`.
