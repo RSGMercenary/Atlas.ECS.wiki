@@ -17,4 +17,4 @@ The `AtlasEngine` class provides very basic `ISystem`/`IFamily` instantiation.
   * `protected virtual IFamily<TFamilyMember> CreateFamily<TFamilyMember>()`
   * Instantiates an `IFamily<TFamilyMember>` from the given `TFamilyMember` `Type`.
 
-It is highly recommended that `AtlasEngine` be sub-classed to have `protected virtual ISystem CreateSystem(Type type)` overridden to provide more robust support for `ISystem` key/value pairing. This will allow your game to request an `ISystem`, to which your sub-classed `AtlasEngine` can then provide an interface-to-class mapping and provide a custom implementation.
+It is highly recommended that `AtlasEngine` be sub-classed to have `protected virtual ISystem CreateSystem(Type type)` overridden to provide more robust support for `ISystem` key/value pairing. This will allow your game to request an `ISystem`, to which your sub-classed `AtlasEngine` can then provide an interface-to-class mapping and provide custom implementations.
