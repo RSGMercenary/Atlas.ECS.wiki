@@ -4,6 +4,7 @@ Systems in Atlas are `AtlasSystem` instances that implement the `ISystem` interf
 * `TimeStep`: Determines if a `ISystem` is a fixed-time, variable-time, or event-driven process.
 * `DeltaIntervalTime`: Accumulating an elapsed time before updating `IEntities`. 
 * Sleeping: Activating/deactivating during gameplay.
+* And more!
 
 Most properties can be set within an `AtlasSystem`'s constructor once to initialize the system for the type of updates it will do during its lifecycle in an `IEngine`.
 
