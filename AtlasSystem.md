@@ -1,5 +1,5 @@
 ## What are Systems?
-In Atlas, systems are logic classes that provide an update loop to `IFamilies` for an aspect of your game. All user-defined/sub-classed systems are derived from an abstract `AtlasSystem` class, which implement the `ISystem` interface. `ISystem` provides properties and methods for:
+In Atlas, systems are logic classes that provide an update loop to `IFamilies` for an aspect of your game. All user-defined/sub-classed systems are derived from an abstract `AtlasSystem` class, which implements the `ISystem` interface. `ISystem` provides properties and methods for:
 #### Priority
 The priority of the system relative to other systems in the `IEngine`. Systems are sorted in a predictable, sequential order by priority from lowest-to-highest value.
 #### TimeStep
