@@ -1,9 +1,13 @@
 ## What are Systems?
 In Atlas, systems are logic classes that provide an update loop to `IFamilies` for an aspect of your game. All user-defined/sub-classed systems are derived from an abstract `AtlasSystem` class, which implement the `ISystem` interface. `ISystem` provides properties and methods for:
 #### Priority
-The priority of the system relative to other systems in the `IEngine`.
-* `Priority`: Ordering `ISystems` within the `IEngine` to update in a predictable, sequential order.
-* `TimeStep`: Determines if a `ISystem` is a fixed-time, variable-time, or event-driven process.
+The priority of the system relative to other systems in the `IEngine`. Systems are sorted in a predictable, sequential order by priority from lowest-to-highest value.
+#### TimeStep
+Determines if a system is fixed-time, variable-time, or event-driven. This changes how/if `SystemUpdate(float deltaTime)` is called.
+* Fixed-Time: `deltaTime` is set to `IEngine.FixedDeltaTime`.
+* Variable-Time: `deltaTime` is set to the time between `IEngine` updates.
+* None: 
+
 * `DeltaIntervalTime`: Accumulating an elapsed time before updating `IEntities`. 
 * Sleeping: Activating/deactivating during gameplay.
 * And more!
