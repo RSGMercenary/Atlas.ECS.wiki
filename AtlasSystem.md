@@ -4,13 +4,11 @@ In Atlas, systems are logic classes that provide an update loop to `IFamilies` f
 The priority of the system relative to other systems in the `IEngine`. Systems are sorted in a predictable, sequential order by priority from lowest-to-highest value.
 #### TimeStep
 Determines if a system is fixed-time, variable-time, or event-driven. This changes how/if `SystemUpdate(float deltaTime)` is called.
-* Fixed-Time: `deltaTime` is set to `IEngine.FixedDeltaTime`.
+* Fixed-Time: `deltaTime` is set to `IEngine.FixedDeltaTime`. Multiple updates may be called.
 * Variable-Time: `deltaTime` is set to the time between `IEngine` updates.
-* None: 
-
-* `DeltaIntervalTime`: Accumulating an elapsed time before updating `IEntities`. 
-* Sleeping: Activating/deactivating during gameplay.
-* And more!
+* None: `SystemUpdate()` is ignored. System logic is called based on events/messages.
+#### DeltaIntervalTime
+The amount of time that should elapse before updating the system. This is useful for systems that only need intermittent updates.
 
 Most properties can be set within an `AtlasSystem`'s constructor once to initialize the system for the type of updates it will do during its lifecycle in an `IEngine`.
 
