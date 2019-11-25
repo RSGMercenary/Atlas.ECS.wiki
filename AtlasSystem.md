@@ -10,10 +10,8 @@ Determines if a system is fixed-time, variable-time, or event-driven. This chang
 #### DeltaIntervalTime
 The amount of time that should elapse before updating the system. This is useful for systems that only need intermittent updates.
 
-Most properties can be set within an `AtlasSystem`'s constructor once to initialize the system for the type of updates it will do during its lifecycle in an `IEngine`.
-
 ## Setup
-`AtlasSystem` provides `protected` methods for setting up and customizing how a `ISystem` updates its `IFamilies`.
+Most properties can be set within an `AtlasSystem`'s constructor once to initialize the system for the type of updates it will do during its lifecycle in an `IEngine`. `AtlasSystem` also provides `protected` methods for setting up and customizing how a `ISystem` updates its `IFamilies`.
 * `AddingEngine(IEngine engine)`
   * Used to call `engine.AddFamily<T>()` to add `IFamilies` to the `IEngine` and system.
   * Perform any additional `IEngine`-dependent setup work.
