@@ -5,7 +5,7 @@ The priority of the system relative to other systems in the `IEngine`. Systems a
 #### TimeStep
 Determines if a system is fixed-time, variable-time, or event-driven. This changes how/if `SystemUpdate(float deltaTime)` is called.
 * Fixed-Time: `deltaTime` is set to `IEngine.DeltaFixedTime`. `SystemUpdate()` may be called multiple times during an `IEngine` update cycle.
-* Variable-Time: `deltaTime` is set to the time between `IEngine` updates. `SystemUpdate()` is called once during an `IEngine` update cycle
+* Variable-Time: `deltaTime` is set to the time between `IEngine` updates. `SystemUpdate()` is called once during an `IEngine` update cycle.
 * None: `SystemUpdate()` is ignored. System logic is called based on events/messages.
 #### DeltaIntervalTime
 The amount of time that should elapse before updating the system. This is useful for systems that only need intermittent updates.
