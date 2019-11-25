@@ -1,5 +1,5 @@
 ## What are Systems?
-Systems in Atlas are `AtlasSystem` instances that implement the `ISystem` interface. `ISystem` provides properties and methods for:
+Systems in Atlas are logic classes that provide an update loop to `IFamilies` for an aspect of your game. All user-defined/sub-classed systems in Atlas are derived from an abstract `AtlasSystem` class, which implement the `ISystem` interface. `ISystem` provides properties and methods for:
 * `Priority`: Ordering `ISystems` within the `IEngine` to update in a predictable, sequential order.
 * `TimeStep`: Determines if a `ISystem` is a fixed-time, variable-time, or event-driven process.
 * `DeltaIntervalTime`: Accumulating an elapsed time before updating `IEntities`. 
