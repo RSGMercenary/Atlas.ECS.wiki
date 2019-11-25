@@ -3,7 +3,3 @@ Atlas is a hierarchy/scenegraph-based Entity Component System (ECS) framework in
 
 ## What Is An ECS?
 [Wikipedia](https://en.wikipedia.org/wiki/Entity_component_system)
-
-## What are Entities?
-
-## What are Components?
