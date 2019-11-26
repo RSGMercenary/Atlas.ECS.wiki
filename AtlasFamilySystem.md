@@ -2,9 +2,9 @@
 `AtlasFamilySystems` are logic classes that provide an update loop to one family for an aspect of your game. All user-defined/sub-classed systems that process one family can be derived from this abstract class, which implements the `IFamilySystem` interface. 
 
 ## Properties
-#### Family
+#### `Family`
 The family of entities that your system will process. This property is automatically set once your system is added to the engine.
-#### Update Sleeping Entities
+#### `Update Sleeping Entities`
 Determines if your system updates sleeping entities during update cycles.
 * `True`: All entities/members of the family are updated.
 * `False`: All non-sleeping entities/members of the family are updated.
@@ -14,7 +14,7 @@ Determines if your system updates sleeping entities during update cycles.
 #### `MemberAdded(IFamily<TFamilyMember> family, TFamilyMember member)`
 * Called when a family member is added to the family.
 * Perform any family member setup work.
-#### MemberRemoved(IFamily<TFamilyMember> family, TFamilyMember member)
+#### `MemberRemoved(IFamily<TFamilyMember> family, TFamilyMember member)`
 * Called when a family member is remove from the family.
 * Perform any family member cleanup work.
 #### `MemberUpdate(float deltaTime, TFamilyMember member)`
