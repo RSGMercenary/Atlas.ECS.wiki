@@ -1,2 +1,2 @@
 ## What are Components?
-In Atlas, components are data classes that provide state to `IEntities` for an aspect of your game. All user-defined/sub-classed components are derived from an abstract `AtlasComponent` class, which implement the IComponent interface.
+In Atlas, components are data classes that provide state to `IEntities` for an aspect of your game. All user-defined/sub-classed components are derived from an abstract `AtlasComponent` class, which implement the `IComponent` interface.
