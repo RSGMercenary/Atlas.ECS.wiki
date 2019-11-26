@@ -1,5 +1,5 @@
 ## What are Family Systems?
-`AtlasFamilySystems` are logic classes that provide an update loop to one family for an aspect of your game. All user-defined/sub-classed systems that process one family can be derived from this abstract class, which implements the `IFamilySystem` interface. `AtlasFamilySystem` handles a lot of the boilerplate code that would go into setting up and updating a family with no other family dependencies.
+`AtlasFamilySystems` are logic classes that provide an update loop to one family for an aspect of your game. All user-defined/sub-classed systems that process one family can be derived from this abstract class, which implements the `IFamilySystem` interface. `AtlasFamilySystem` handles a lot of the boilerplate code that would go into setting up and updating one family with no other dependencies.
 
 ## Properties
 #### `Family`
