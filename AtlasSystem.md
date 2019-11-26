@@ -3,7 +3,7 @@
 
 ## Properties
 #### `Priority`
-The priority of the system relative to other systems in the engine. Systems are sorted in a predictable, sequential order by priority from lowest-to-highest value. This may be set in the constructor, but can also be set elsewhere if you decide to provide more complex system instantiation in your engine.
+The priority of the system relative to other systems in the engine. Systems in the engine are sorted in a predictable, sequential order by priority from lowest-to-highest value. This may be set in the constructor, but can also be set elsewhere if you decide to provide more complex system instantiation in your engine.
 #### `Time Step`
 Determines if a system is fixed-time, variable-time, or event-driven. This changes how/if `SystemUpdate(float deltaTime)` is called.
 * Fixed: `deltaTime` is set to `IEngine.DeltaFixedTime`. `SystemUpdate()` may be called multiple times during an engine update cycle.
