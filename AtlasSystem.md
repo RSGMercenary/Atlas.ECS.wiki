@@ -6,9 +6,15 @@
 The priority of the system relative to other systems in the engine. Systems in the engine are sorted in a predictable, sequential order by priority from lowest-to-highest value. This may be set in the constructor, but can also be set elsewhere if you decide to provide more complex system instantiation in your engine.
 #### `Time Step`
 Determines if a system is fixed-time, variable-time, or event-driven. This changes how/if `SystemUpdate(float deltaTime)` is called.
-* Fixed: `deltaTime` is set to `IEngine.DeltaFixedTime`. `SystemUpdate()` may be called multiple times during an engine update cycle.
-* Variable: `deltaTime` is set to the elapsed time between engine updates. `SystemUpdate()` is called once during an engine update cycle.
-* None: `SystemUpdate()` is ignored. System logic is called based on events/messages.
+* Fixed:
+  * `deltaTime` is set to the engine's `DeltaFixedTime` value.
+  * `SystemUpdate()` may be called multiple times during an engine update cycle.
+* Variable:
+  * `deltaTime` is set to the engine's `DeltaVariableTime` value.
+  * `SystemUpdate()` is called once during an engine update cycle.
+* None:
+  * `SystemUpdate()` is ignored.
+  * System logic is called based on events/messages.
 #### `Delta Interval Time`
 The amount of time that should elapse before updating the system. This is useful for systems that only need intermittent updates.
 
