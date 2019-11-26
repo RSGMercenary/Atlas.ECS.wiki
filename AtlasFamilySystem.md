@@ -14,7 +14,7 @@ Determines if your system updates sleeping entities during update cycles.
 #### `MemberAdded(IFamily<TFamilyMember> family, TFamilyMember member)`
 * Called when a family member is added to the family.
 * Perform any family member setup work.
-#### `MemberRemoved(IFamily<TFamilyMember> family, TFamilyMember member)`
+`MemberRemoved(IFamily<TFamilyMember> family, TFamilyMember member)`
 * Called when a family member is remove from the family.
 * Perform any family member cleanup work.
 #### `MemberUpdate(float deltaTime, TFamilyMember member)`
