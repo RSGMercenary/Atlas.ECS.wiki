@@ -10,7 +10,7 @@ Determines if your system updates sleeping entities during update cycles.
 * `False`: All non-sleeping entities/members of the family are updated.
 
 ## Methods
-`AtlasFamilySystem` provides protected methods for setting up and customizing how your system updates its families/members.
+`AtlasFamilySystem` provides protected methods you should override for setting up and customizing how your system updates its families/members.
 #### `MemberAdded(IFamily<TFamilyMember> family, TFamilyMember member)`
 * Called when a family member is added to the family.
 * Perform any family member setup work.
